@@ -28,3 +28,27 @@ resetBtn.addEventListener("click", () => {
     display.textContent = count; // Update the display text to show 0
 });
 
+// --- To-Do List ---
+const input = document.getElementById("todo-input");
+const addBtn = document.getElementById("add-btn");
+const list = document.getElementById("todo-list");
+
+addBtn.addEventListener("click", () => {
+    const text = input.value.trim();
+    if (text === "") return;           // don't add empty items
+
+    // 1. Create a new <li> element
+    const li = document.createElement("li");
+
+    // 2. Set its textContent to the input value
+    li.textContent = text;
+
+    // 3. Append it to the list
+    list.appendChild(li);
+
+    // 4. Clear the input field
+    input.value = "";
+
+    // 5. Focus the input (put the cursor back)
+    input.focus();
+});
